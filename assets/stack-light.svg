@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="378" viewBox="0 0 960 378" role="img" aria-labelledby="t d">
+  <title id="t">Inventory</title>
+  <desc id="d">Tools and technologies: Java, Quarkus, Spring Boot, Hibernate, Kafka, Python, Bash, PostgreSQL, Flyway, Redis, MySQL, IBM DB2, AWS, Terraform, Docker, Kubernetes, GitHub Actions, Argo CD, SonarQube, Grafana, Prometheus, Trivy, TypeScript, Angular, GitHub Copilot, Custom agents, Skills, MCP servers, Git, GitHub, Maven, Jira, Bitbucket.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1d1b18" fill-opacity="0.1"/>
+    </pattern>
+    <style>
+      .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+      .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace; }
+
+      .pill { animation: pop .5s ease-out both; }
+      @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .pill { animation: none; } }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="377" rx="14" fill="#f6f3ee" stroke="#d9d3c8"/>
+  <rect x="0.5" y="0.5" width="959" height="377" rx="14" fill="url(#dots)"/>
+  <text class="mono" x="28" y="44" font-size="11.5" letter-spacing="1.2" fill="#6b655c">BACKEND</text>
+  <g transform="translate(232 25)"><g class="pill" style="animation-delay:0.00s"><rect x="0.5" y="0.5" width="69" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#ED8B00"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Java</text></g></g>
+  <g transform="translate(309 25)"><g class="pill" style="animation-delay:0.03s"><rect x="0.5" y="0.5" width="91" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#4695EB"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Quarkus</text></g></g>
+  <g transform="translate(408 25)"><g class="pill" style="animation-delay:0.06s"><rect x="0.5" y="0.5" width="120" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#6DB33F"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Spring Boot</text></g></g>
+  <g transform="translate(537 25)"><g class="pill" style="animation-delay:0.09s"><rect x="0.5" y="0.5" width="106" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#59666C"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Hibernate</text></g></g>
+  <g transform="translate(650 25)"><g class="pill" style="animation-delay:0.12s"><rect x="0.5" y="0.5" width="76" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#231F20"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Kafka</text></g></g>
+  <g transform="translate(735 25)"><g class="pill" style="animation-delay:0.15s"><rect x="0.5" y="0.5" width="84" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#3776AB"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Python</text></g></g>
+  <g transform="translate(827 25)"><g class="pill" style="animation-delay:0.18s"><rect x="0.5" y="0.5" width="69" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#4EAA25"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Bash</text></g></g>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d9d3c8"/>
+  <text class="mono" x="28" y="94" font-size="11.5" letter-spacing="1.2" fill="#6b655c">DATA</text>
+  <g transform="translate(232 75)"><g class="pill" style="animation-delay:0.21s"><rect x="0.5" y="0.5" width="113" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#336791"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">PostgreSQL</text></g></g>
+  <g transform="translate(353 75)"><g class="pill" style="animation-delay:0.24s"><rect x="0.5" y="0.5" width="84" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#CC0200"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Flyway</text></g></g>
+  <g transform="translate(445 75)"><g class="pill" style="animation-delay:0.27s"><rect x="0.5" y="0.5" width="76" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#DC382D"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Redis</text></g></g>
+  <g transform="translate(529 75)"><g class="pill" style="animation-delay:0.30s"><rect x="0.5" y="0.5" width="76" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#00758F"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">MySQL</text></g></g>
+  <g transform="translate(614 75)"><g class="pill" style="animation-delay:0.33s"><rect x="0.5" y="0.5" width="91" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#054ADA"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">IBM DB2</text></g></g>
+  <line x1="28" y1="114" x2="932" y2="114" stroke="#d9d3c8"/>
+  <text class="mono" x="28" y="144" font-size="11.5" letter-spacing="1.2" fill="#6b655c">CLOUD &amp; DELIVERY</text>
+  <g transform="translate(232 125)"><g class="pill" style="animation-delay:0.36s"><rect x="0.5" y="0.5" width="62" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#FF9900"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">AWS</text></g></g>
+  <g transform="translate(302 125)"><g class="pill" style="animation-delay:0.39s"><rect x="0.5" y="0.5" width="106" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#7B42BC"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Terraform</text></g></g>
+  <g transform="translate(416 125)"><g class="pill" style="animation-delay:0.42s"><rect x="0.5" y="0.5" width="84" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#2496ED"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Docker</text></g></g>
+  <g transform="translate(507 125)"><g class="pill" style="animation-delay:0.45s"><rect x="0.5" y="0.5" width="113" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#326CE5"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Kubernetes</text></g></g>
+  <g transform="translate(628 125)"><g class="pill" style="animation-delay:0.48s"><rect x="0.5" y="0.5" width="142" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#2088FF"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">GitHub Actions</text></g></g>
+  <g transform="translate(779 125)"><g class="pill" style="animation-delay:0.51s"><rect x="0.5" y="0.5" width="91" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#EF7B4D"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Argo CD</text></g></g>
+  <line x1="28" y1="164" x2="932" y2="164" stroke="#d9d3c8"/>
+  <text class="mono" x="28" y="194" font-size="11.5" letter-spacing="1.2" fill="#6b655c">QUALITY &amp; OBSERVABILITY</text>
+  <g transform="translate(232 175)"><g class="pill" style="animation-delay:0.54s"><rect x="0.5" y="0.5" width="106" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#4E9BCD"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">SonarQube</text></g></g>
+  <g transform="translate(346 175)"><g class="pill" style="animation-delay:0.57s"><rect x="0.5" y="0.5" width="91" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#F46800"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Grafana</text></g></g>
+  <g transform="translate(445 175)"><g class="pill" style="animation-delay:0.60s"><rect x="0.5" y="0.5" width="113" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#E6522C"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Prometheus</text></g></g>
+  <g transform="translate(566 175)"><g class="pill" style="animation-delay:0.63s"><rect x="0.5" y="0.5" width="76" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#1904DA"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Trivy</text></g></g>
+  <line x1="28" y1="214" x2="932" y2="214" stroke="#d9d3c8"/>
+  <text class="mono" x="28" y="244" font-size="11.5" letter-spacing="1.2" fill="#6b655c">FRONT END</text>
+  <g transform="translate(232 225)"><g class="pill" style="animation-delay:0.66s"><rect x="0.5" y="0.5" width="113" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#3178C6"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">TypeScript</text></g></g>
+  <g transform="translate(353 225)"><g class="pill" style="animation-delay:0.69s"><rect x="0.5" y="0.5" width="91" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#DD0031"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Angular</text></g></g>
+  <line x1="28" y1="264" x2="932" y2="264" stroke="#d9d3c8"/>
+  <text class="mono" x="28" y="294" font-size="11.5" letter-spacing="1.2" fill="#6b655c">AI-ASSISTED ENGINEERING</text>
+  <g transform="translate(232 275)"><g class="pill" style="animation-delay:0.72s"><rect x="0.5" y="0.5" width="142" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#8957E5"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">GitHub Copilot</text></g></g>
+  <g transform="translate(382 275)"><g class="pill" style="animation-delay:0.75s"><rect x="0.5" y="0.5" width="135" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#B4431C"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Custom agents</text></g></g>
+  <g transform="translate(525 275)"><g class="pill" style="animation-delay:0.78s"><rect x="0.5" y="0.5" width="84" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#B4431C"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Skills</text></g></g>
+  <g transform="translate(617 275)"><g class="pill" style="animation-delay:0.81s"><rect x="0.5" y="0.5" width="120" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#5B5B5B"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">MCP servers</text></g></g>
+  <line x1="28" y1="314" x2="932" y2="314" stroke="#d9d3c8"/>
+  <text class="mono" x="28" y="344" font-size="11.5" letter-spacing="1.2" fill="#6b655c">TOOLS</text>
+  <g transform="translate(232 325)"><g class="pill" style="animation-delay:0.84s"><rect x="0.5" y="0.5" width="62" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#F05032"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Git</text></g></g>
+  <g transform="translate(302 325)"><g class="pill" style="animation-delay:0.87s"><rect x="0.5" y="0.5" width="84" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#181717"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">GitHub</text></g></g>
+  <g transform="translate(394 325)"><g class="pill" style="animation-delay:0.90s"><rect x="0.5" y="0.5" width="76" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#C71A36"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Maven</text></g></g>
+  <g transform="translate(478 325)"><g class="pill" style="animation-delay:0.93s"><rect x="0.5" y="0.5" width="69" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#0052CC"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Jira</text></g></g>
+  <g transform="translate(555 325)"><g class="pill" style="animation-delay:0.96s"><rect x="0.5" y="0.5" width="106" height="28" rx="14" fill="#efeae2" stroke="#d9d3c8"/><circle cx="16" cy="14.5" r="4.5" fill="#0052CC"/><text class="sans" x="28" y="19" font-size="13" fill="#1d1b18">Bitbucket</text></g></g>
+</svg>
