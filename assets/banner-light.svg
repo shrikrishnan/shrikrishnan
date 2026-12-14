@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="t d">
   <title id="t">Shrikrishnan Balakrishnan</title>
-  <desc id="d">Senior Java backend developer in Chennai. Quarkus, Spring Boot, AWS, Terraform and AI agents.</desc>
+  <desc id="d">Java developer in Chennai who builds side projects, a blog and small tools.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#1d1b18" fill-opacity="0.1"/>
@@ -24,10 +24,10 @@
   <rect x="0.5" y="0.5" width="959" height="319" rx="14" fill="#f6f3ee" stroke="#d9d3c8"/>
   <rect x="0.5" y="0.5" width="959" height="319" rx="14" fill="url(#dots)"/>
   <g class="fade" style="animation-delay:.05s"><rect x="48" y="56" width="36" height="3" fill="#b4431c"/></g>
-  <text class="mono fade" style="animation-delay:.1s" x="48" y="90" font-size="13" letter-spacing="2" fill="#b4431c">SENIOR JAVA BACKEND DEVELOPER · CHENNAI</text>
+  <text class="mono fade" style="animation-delay:.1s" x="48" y="90" font-size="13" letter-spacing="2" fill="#b4431c">JAVA DEVELOPER · CHENNAI</text>
   <text class="serif fade" style="animation-delay:.25s" x="46" y="152" font-size="60" fill="#1d1b18">Shrikrishnan</text>
   <text class="serif fade" style="animation-delay:.4s" x="46" y="212" font-size="60" fill="#1d1b18">Balakrishnan</text>
-  <text class="sans fade" style="animation-delay:.6s" x="48" y="254" font-size="16" fill="#6b655c"><tspan x="48">I own backend services end to end, from Quarkus</tspan><tspan x="48" dy="23">and Terraform to the agents that ship them.</tspan></text>
+  <text class="sans fade" style="animation-delay:.6s" x="48" y="254" font-size="16" fill="#6b655c"><tspan x="48">I build small, useful things on the side:</tspan><tspan x="48" dy="23">sites, a blog, tools and a bit of automation.</tspan></text>
   <rect x="504" y="44" width="408" height="232" rx="12" fill="#efeae2" stroke="#d9d3c8"/>
   <circle cx="526" cy="64" r="5" fill="#d9d3c8"/>
   <circle cx="544" cy="64" r="5" fill="#d9d3c8"/>
@@ -37,16 +37,16 @@
   <g clip-path="url(#panel)">
     <text class="mono" x="528" y="114" font-size="13" fill="#6b655c" xml:space="preserve"><tspan fill="#b4431c">$</tspan> whoami</text>
     <rect class="cover" x="526" y="99" width="76" height="21" style="--s:0.5s;--d:0.5s;--n:8"/>
-    <text class="mono" x="528" y="136" font-size="13" fill="#1d1b18" xml:space="preserve">shrikrishnan, senior java backend dev</text>
+    <text class="mono" x="528" y="136" font-size="13" fill="#1d1b18" xml:space="preserve">shrikrishnan, java developer, chennai</text>
     <rect class="cover" x="526" y="121" width="313" height="21" style="--s:1.1s;--d:1.0s;--n:37"/>
-    <text class="mono" x="528" y="170" font-size="13" fill="#6b655c" xml:space="preserve"><tspan fill="#b4431c">$</tspan> stack --current</text>
-    <rect class="cover" x="526" y="155" width="149" height="21" style="--s:2.3s;--d:0.7s;--n:17"/>
-    <text class="mono" x="528" y="192" font-size="13" fill="#1d1b18" xml:space="preserve">java 21 · quarkus · spring boot</text>
-    <rect class="cover" x="526" y="177" width="264" height="21" style="--s:3.0s;--d:0.9s;--n:31"/>
-    <text class="mono" x="528" y="212" font-size="13" fill="#1d1b18" xml:space="preserve">postgresql · aws · terraform</text>
-    <rect class="cover" x="526" y="197" width="240" height="21" style="--s:3.9s;--d:0.8s;--n:28"/>
+    <text class="mono" x="528" y="170" font-size="13" fill="#6b655c" xml:space="preserve"><tspan fill="#b4431c">$</tspan> ls side-projects</text>
+    <rect class="cover" x="526" y="155" width="158" height="21" style="--s:2.3s;--d:0.8s;--n:18"/>
+    <text class="mono" x="528" y="192" font-size="13" fill="#1d1b18" xml:space="preserve">portfolio · blog · wedding countdown</text>
+    <rect class="cover" x="526" y="177" width="305" height="21" style="--s:3.1s;--d:1.0s;--n:36"/>
+    <text class="mono" x="528" y="212" font-size="13" fill="#1d1b18" xml:space="preserve">leetcode · this self-updating readme</text>
+    <rect class="cover" x="526" y="197" width="305" height="21" style="--s:4.1s;--d:1.0s;--n:36"/>
     <text class="mono" x="528" y="246" font-size="13" fill="#6b655c" xml:space="preserve"><tspan fill="#b4431c">&gt;</tspan> press start</text>
-    <rect class="cover" x="526" y="231" width="117" height="21" style="--s:4.9s;--d:0.9s;--n:13"/>
-    <rect class="cursor" x="635" y="234" width="8" height="15" fill="#b4431c" style="animation-delay:5.8s"/>
+    <rect class="cover" x="526" y="231" width="117" height="21" style="--s:5.2s;--d:0.9s;--n:13"/>
+    <rect class="cursor" x="635" y="234" width="8" height="15" fill="#b4431c" style="animation-delay:6.1s"/>
   </g>
 </svg>

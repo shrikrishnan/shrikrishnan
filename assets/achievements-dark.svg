@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="336" viewBox="0 0 960 336" role="img" aria-labelledby="t d">
   <title id="t">Achievements</title>
-  <desc id="d">Unlocked: Cold Start Slayer (80%+ faster startup after moving a Spring Jersey platform to Quarkus); Release Wizard (90% less release effort with shared GitHub Actions workflows); Zero-Downtime Mover (578M records from DB2 to PostgreSQL through Kafka); Agent Forger (8+ AI developer agents built on GitHub Copilot); Gatekeeper (100+ code quality and security findings resolved); Crowd Control (10,000+ concurrent users served at 99.9% uptime). Next: Wordsmith, 1 of 10 blog posts published.</desc>
+  <desc id="d">Unlocked: Site Shipper (Built and launched my own portfolio, shrikrishnan.me); Blogger (Started an engineering blog with Astro); Problem Solver (200 LeetCode problems solved, 33 of them Hard); Automator (This profile updates itself with GitHub Actions); Vanilla Builder (Built a wedding countdown timer in plain JavaScript); Game Maker (Turned my resume into a playable page). Next: Wordsmith, 1 of 10 blog posts published.</desc>
   <defs><style>
       .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
       .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -17,33 +17,31 @@
     <rect x="0.5" y="0.5" width="306" height="111" rx="12" fill="#1c1a17" stroke="#34312c"/>
     <circle cx="52" cy="56.0" r="29" fill="#151412" stroke="#e9a07a" stroke-width="2"/>
     <circle cx="52" cy="56.0" r="24" fill="none" stroke="#34312c"/>
-    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></g>
+    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></g>
     <text class="mono" x="289" y="24" text-anchor="end" font-size="10" letter-spacing="1.5" fill="#e9a07a">UNLOCKED</text>
-    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Cold Start Slayer</text>
-    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">80%+ faster startup after</text>
-    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">moving a Spring Jersey</text>
-    <text class="sans" x="98" y="102" font-size="12.5" fill="#a39d92">platform to Quarkus</text>
+    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Site Shipper</text>
+    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">Built and launched my own</text>
+    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">portfolio, shrikrishnan.me</text>
   </g></g>
   <g transform="translate(327 0)"><g class="card" style="animation-delay:0.1s">
     <rect x="0.5" y="0.5" width="306" height="111" rx="12" fill="#1c1a17" stroke="#34312c"/>
     <circle cx="52" cy="56.0" r="29" fill="#151412" stroke="#e9a07a" stroke-width="2"/>
     <circle cx="52" cy="56.0" r="24" fill="none" stroke="#34312c"/>
-    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></g>
+    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5 M8 7h7"/></g>
     <text class="mono" x="289" y="24" text-anchor="end" font-size="10" letter-spacing="1.5" fill="#e9a07a">UNLOCKED</text>
-    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Release Wizard</text>
-    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">90% less release effort with</text>
-    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">shared GitHub Actions</text>
-    <text class="sans" x="98" y="102" font-size="12.5" fill="#a39d92">workflows</text>
+    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Blogger</text>
+    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">Started an engineering blog</text>
+    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">with Astro</text>
   </g></g>
   <g transform="translate(653 0)"><g class="card" style="animation-delay:0.2s">
     <rect x="0.5" y="0.5" width="306" height="111" rx="12" fill="#1c1a17" stroke="#34312c"/>
     <circle cx="52" cy="56.0" r="29" fill="#151412" stroke="#e9a07a" stroke-width="2"/>
     <circle cx="52" cy="56.0" r="24" fill="none" stroke="#34312c"/>
-    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></g>
+    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.01"/></g>
     <text class="mono" x="289" y="24" text-anchor="end" font-size="10" letter-spacing="1.5" fill="#e9a07a">UNLOCKED</text>
-    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Zero-Downtime Mover</text>
-    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">578M records from DB2 to</text>
-    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">PostgreSQL through Kafka</text>
+    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Problem Solver</text>
+    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">200 LeetCode problems solved,</text>
+    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">33 of them Hard</text>
   </g></g>
   <g transform="translate(0 132)"><g class="card" style="animation-delay:0.3s">
     <rect x="0.5" y="0.5" width="306" height="111" rx="12" fill="#1c1a17" stroke="#34312c"/>
@@ -51,29 +49,29 @@
     <circle cx="52" cy="56.0" r="24" fill="none" stroke="#34312c"/>
     <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M12 8V4 M9 13v1 M15 13v1 M9 17h6"/></g>
     <text class="mono" x="289" y="24" text-anchor="end" font-size="10" letter-spacing="1.5" fill="#e9a07a">UNLOCKED</text>
-    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Agent Forger</text>
-    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">8+ AI developer agents built</text>
-    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">on GitHub Copilot</text>
+    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Automator</text>
+    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">This profile updates itself</text>
+    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">with GitHub Actions</text>
   </g></g>
   <g transform="translate(327 132)"><g class="card" style="animation-delay:0.4s">
     <rect x="0.5" y="0.5" width="306" height="111" rx="12" fill="#1c1a17" stroke="#34312c"/>
     <circle cx="52" cy="56.0" r="29" fill="#151412" stroke="#e9a07a" stroke-width="2"/>
     <circle cx="52" cy="56.0" r="24" fill="none" stroke="#34312c"/>
-    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z M8.5 12l2.5 2.5L16 9.5"/></g>
+    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></g>
     <text class="mono" x="289" y="24" text-anchor="end" font-size="10" letter-spacing="1.5" fill="#e9a07a">UNLOCKED</text>
-    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Gatekeeper</text>
-    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">100+ code quality and</text>
-    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">security findings resolved</text>
+    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Vanilla Builder</text>
+    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">Built a wedding countdown</text>
+    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">timer in plain JavaScript</text>
   </g></g>
   <g transform="translate(653 132)"><g class="card" style="animation-delay:0.5s">
     <rect x="0.5" y="0.5" width="306" height="111" rx="12" fill="#1c1a17" stroke="#34312c"/>
     <circle cx="52" cy="56.0" r="29" fill="#151412" stroke="#e9a07a" stroke-width="2"/>
     <circle cx="52" cy="56.0" r="24" fill="none" stroke="#34312c"/>
-    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6 M17 4.2a3.5 3.5 0 0 1 0 6.6 M18 14.3c2.3.6 4 2.5 4 4.7"/></g>
+    <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#e9a07a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4 M8 9v4 M15 12h.01 M18 10h.01 M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.5 16a3 3 0 0 0 5.3 2.2L8 17h8l1.2 1.2a3 3 0 0 0 5.3-2.2l-1.3-7.8A4 4 0 0 0 17.3 5z"/></g>
     <text class="mono" x="289" y="24" text-anchor="end" font-size="10" letter-spacing="1.5" fill="#e9a07a">UNLOCKED</text>
-    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Crowd Control</text>
-    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">10,000+ concurrent users</text>
-    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">served at 99.9% uptime</text>
+    <text class="serif" x="98" y="48" font-size="18" fill="#e8e3da">Game Maker</text>
+    <text class="sans" x="98" y="70" font-size="12.5" fill="#a39d92">Turned my resume into a</text>
+    <text class="sans" x="98" y="86" font-size="12.5" fill="#a39d92">playable page</text>
   </g></g>
   <g transform="translate(0 264)"><g class="card" style="animation-delay:.7s">
     <rect x="0.5" y="0.5" width="959" height="71" rx="12" fill="none" stroke="#34312c" stroke-dasharray="5 5"/>

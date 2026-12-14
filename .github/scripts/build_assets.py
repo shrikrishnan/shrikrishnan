@@ -1,16 +1,27 @@
-"""Builds the README SVG assets. The dynamic parts (level, skill years, post count)
-follow the first day of the current month, so the files change at most once a month."""
+"""Builds the README SVG assets from public data: GitHub repos, LeetCode and the blog feed.
+Level and XP follow the first day of the current month, so the files change at most monthly
+(plus whenever the public numbers change). Public numbers are cached in data/stats.json."""
 import datetime as dt
+import json
 import math
+import os
 import pathlib
 import sys
 import textwrap
+import urllib.request
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from update_posts import fetch_all  # noqa: E402
 
-OUT = pathlib.Path(__file__).resolve().parents[2] / "assets"
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+OUT = ROOT / "assets"
+STATS_FILE = ROOT / "data" / "stats.json"
+
+GITHUB_USER = "shrikrishnan"
+LEETCODE_USER = "shrikrishnan_balakrishnan"
+JOINED_GITHUB = dt.date(2016, 3, 19)
+WORDSMITH_GOAL = 10
 
 THEMES = {
     "light": dict(paper="#f6f3ee", ink="#1d1b18", muted="#6b655c", rule="#d9d3c8",
@@ -25,47 +36,29 @@ FONTS = """
       .mono { font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace; }
 """
 
-# Career dates as published on shrikrishnan.me; None = still ongoing.
-JOBS = {
-    "wipro": ("2019-09-09", "2023-06-29"),
-    "hapag": ("2023-08-16", "2025-05-22"),
-    "aspire": ("2025-06-06", "2025-07-25"),
-    "bmw": ("2025-07-28", None),
-}
-
-# Skill -> jobs whose stack on the portfolio lists it.
-SKILLS = [
-    ("Java", ["wipro", "hapag", "aspire", "bmw"]),
-    ("Spring Boot", ["wipro", "hapag", "aspire", "bmw"]),
-    ("PostgreSQL", ["hapag", "aspire", "bmw"]),
-    ("Kafka", ["hapag"]),
-    ("AWS", ["aspire", "bmw"]),
-    ("Angular", ["aspire", "bmw"]),
-    ("Quarkus", ["bmw"]),
-    ("Terraform", ["bmw"]),
-]
-SKILL_SLOTS = 8
-
-ACHIEVEMENTS = [
-    ("Cold Start Slayer", "80%+ faster startup after moving a Spring Jersey platform to Quarkus", "bolt"),
-    ("Release Wizard", "90% less release effort with shared GitHub Actions workflows", "package"),
-    ("Zero-Downtime Mover", "578M records from DB2 to PostgreSQL through Kafka", "database"),
-    ("Agent Forger", "8+ AI developer agents built on GitHub Copilot", "robot"),
-    ("Gatekeeper", "100+ code quality and security findings resolved", "shield"),
-    ("Crowd Control", "10,000+ concurrent users served at 99.9% uptime", "users"),
-]
-WORDSMITH_GOAL = 10
-
 ICONS = {
-    "bolt": "M13 2 4 14h7l-1 8 9-12h-7z",
-    "package": "M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10",
-    "database": "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",
+    "globe": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z",
+    "book": "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5 M8 7h7",
+    "target": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.01",
     "robot": "M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M12 8V4 M9 13v1 M15 13v1 M9 17h6",
-    "shield": "M12 3 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z M8.5 12l2.5 2.5L16 9.5",
-    "users": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6 M17 4.2a3.5 3.5 0 0 1 0 6.6 M18 14.3c2.3.6 4 2.5 4 4.7",
-    "lock": "M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+    "bolt": "M13 2 4 14h7l-1 8 9-12h-7z",
+    "gamepad": "M6 11h4 M8 9v4 M15 12h.01 M18 10h.01 M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.5 16a3 3 0 0 0 5.3 2.2L8 17h8l1.2 1.2a3 3 0 0 0 5.3-2.2l-1.3-7.8A4 4 0 0 0 17.3 5z",
     "pen": "M4 20l4-1 11-11-3-3L5 16z M14 6l3 3",
 }
+
+LANGUAGE_COLORS = {
+    "Java": "#b07219", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Python": "#3572A5", "HTML": "#e34c26",
+    "CSS": "#563d7c", "Astro": "#ff5a03", "C++": "#f34b7d", "Go": "#00ADD8", "Shell": "#89e051",
+}
+
+STACK = [
+    ("Languages", [("Java", "#ED8B00"), ("JavaScript", "#F7DF1E"), ("TypeScript", "#3178C6"), ("Python", "#3776AB"),
+                   ("HTML & CSS", "#E34F26")]),
+    ("Backend", [("Spring Boot", "#6DB33F"), ("Quarkus", "#4695EB"), ("PostgreSQL", "#336791"), ("REST APIs", "#B4431C")]),
+    ("Web", [("Astro", "#FF5D01"), ("Node.js", "#5FA04E"), ("GitHub Pages", "#181717")]),
+    ("Tools", [("Git", "#F05032"), ("GitHub Actions", "#2088FF"), ("Docker", "#2496ED"), ("VS Code", "#007ACC"),
+               ("GitHub Copilot", "#8957E5")]),
+]
 
 
 def motion_off(rules):
@@ -78,12 +71,13 @@ def luminance(hex_color):
 
 
 def brand(color, t):
-    # Near-black brand colours vanish on the dark theme.
-    if t["mode"] == "dark":
-        if color == "#1904DA":
-            return "#6b63ff"
-        if luminance(color) < 0.15:
-            return "#c9c5bc"
+    """Keep brand dots readable: near-black on the dark theme, near-white on the light one."""
+    lum = luminance(color)
+    if t["mode"] == "dark" and lum < 0.15:
+        return "#c9c5bc"
+    if t["mode"] == "light" and lum > 0.75:
+        r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+        return "#%02x%02x%02x" % (int(r * 0.8), int(g * 0.8), int(b * 0.8))
     return color
 
 
@@ -110,7 +104,54 @@ def icon(name, x, y, size, color, width=1.8):
             f'stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"><path d="{ICONS[name]}"/></g>')
 
 
-# ------------------------------------------------------------ experience
+# ----------------------------------------------------------- public data
+def http_json(url, headers=None, data=None):
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": "profile-readme-updater", **(headers or {})})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read())
+
+
+def fetch_leetcode():
+    query = ("query u($u:String!){ matchedUser(username:$u){ submitStats{ acSubmissionNum{ difficulty count } } } }")
+    body = json.dumps({"query": query, "variables": {"u": LEETCODE_USER}}).encode()
+    result = http_json("https://leetcode.com/graphql", {"Content-Type": "application/json", "Referer": "https://leetcode.com"}, body)
+    counts = {item["difficulty"]: item["count"] for item in result["data"]["matchedUser"]["submitStats"]["acSubmissionNum"]}
+    return {"easy": counts["Easy"], "medium": counts["Medium"], "hard": counts["Hard"], "total": counts["All"]}
+
+
+def fetch_languages():
+    headers = {"Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    repos = http_json(f"https://api.github.com/users/{GITHUB_USER}/repos?per_page=100&type=owner", headers)
+    totals = {}
+    for repo in repos:
+        if repo["fork"] or repo["archived"] or repo["name"] == GITHUB_USER:
+            continue
+        for language, size in http_json(repo["languages_url"], headers).items():
+            totals[language] = totals.get(language, 0) + size
+    if not totals:
+        raise ValueError("no languages found")
+    return dict(sorted(totals.items()))
+
+
+def load_stats():
+    stats = {"leetcode": {"easy": 0, "medium": 0, "hard": 0, "total": 0}, "languages": {}}
+    if STATS_FILE.exists():
+        stats.update(json.loads(STATS_FILE.read_text(encoding="utf-8")))
+    for key, fetch in (("leetcode", fetch_leetcode), ("languages", fetch_languages)):
+        try:
+            stats[key] = fetch()
+        except Exception as error:  # keep the cached numbers if a service is down or rate limited
+            print(f"{key}: refresh skipped ({error})")
+    STATS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(stats, indent=2, sort_keys=True) + "\n"
+    if not STATS_FILE.exists() or STATS_FILE.read_text(encoding="utf-8") != text:
+        STATS_FILE.write_text(text, encoding="utf-8", newline="\n")
+    return stats
+
+
 def diff_ymd(start, end):
     years, months, days = end.year - start.year, end.month - start.month, end.day - start.day
     if days < 0:
@@ -122,20 +163,6 @@ def diff_ymd(start, end):
     return years, months, days
 
 
-def experience(job_keys, snapshot):
-    """Same algorithm as the portfolio: sum each job, carry 30 days into a month."""
-    y = m = d = 0
-    for key in job_keys:
-        start, end = JOBS[key]
-        a, b, c = diff_ymd(dt.date.fromisoformat(start), dt.date.fromisoformat(end) if end else snapshot)
-        y, m, d = y + a, m + b, d + c
-    while d >= 30:
-        m, d = m + 1, d - 30
-    while m >= 12:
-        y, m = y + 1, m - 12
-    return y, m, d
-
-
 # ---------------------------------------------------------------- banner
 def banner(t, ctx):
     W, H = 960, 320
@@ -144,11 +171,11 @@ def banner(t, ctx):
 
     lines = [  # (y, text, delay, seconds, kind)
         (114, "$ whoami", 0.5, 0.5, "cmd"),
-        (136, "shrikrishnan, senior java backend dev", 1.1, 1.0, "out"),
-        (170, "$ stack --current", 2.3, 0.7, "cmd"),
-        (192, "java 21 · quarkus · spring boot", 3.0, 0.9, "out"),
-        (212, "postgresql · aws · terraform", 3.9, 0.8, "out"),
-        (246, "> press start", 4.9, 0.9, "cmd"),
+        (136, "shrikrishnan, java developer, chennai", 1.1, 1.0, "out"),
+        (170, "$ ls side-projects", 2.3, 0.8, "cmd"),
+        (192, "portfolio · blog · wedding countdown", 3.1, 1.0, "out"),
+        (212, "leetcode · this self-updating readme", 4.1, 1.0, "out"),
+        (246, "> press start", 5.2, 0.9, "cmd"),
     ]
     off = motion_off(".fade, .cursor { animation: none; } .cover { display: none; }")
     css = f"""{FONTS}
@@ -160,19 +187,18 @@ def banner(t, ctx):
       @keyframes blink {{ 50% {{ opacity: 0; }} }}
       {off}
 """
-    s = svg_open(W, H, "Shrikrishnan Balakrishnan",
-                 "Senior Java backend developer in Chennai. Quarkus, Spring Boot, AWS, Terraform and AI agents.")
+    s = svg_open(W, H, "Shrikrishnan Balakrishnan", "Java developer in Chennai who builds side projects, a blog and small tools.")
     s += f'  <defs>\n{dots_def(t)}    <clipPath id="panel"><rect x="{px + 1}" y="{py + 40}" width="{pw - 2}" height="{ph - 41}"/></clipPath>\n    <style>{css}    </style>\n  </defs>\n'
     s += frame(W, H, t)
 
     s += f'  <g class="fade" style="animation-delay:.05s"><rect x="48" y="56" width="36" height="3" fill="{t["accent"]}"/></g>\n'
     s += (f'  <text class="mono fade" style="animation-delay:.1s" x="48" y="90" font-size="13" letter-spacing="2" '
-          f'fill="{t["accent"]}">SENIOR JAVA BACKEND DEVELOPER · CHENNAI</text>\n')
+          f'fill="{t["accent"]}">JAVA DEVELOPER · CHENNAI</text>\n')
     s += (f'  <text class="serif fade" style="animation-delay:.25s" x="46" y="152" font-size="60" fill="{t["ink"]}">Shrikrishnan</text>\n'
           f'  <text class="serif fade" style="animation-delay:.4s" x="46" y="212" font-size="60" fill="{t["ink"]}">Balakrishnan</text>\n')
     s += (f'  <text class="sans fade" style="animation-delay:.6s" x="48" y="254" font-size="16" fill="{t["muted"]}">'
-          f'<tspan x="48">I own backend services end to end, from Quarkus</tspan>'
-          f'<tspan x="48" dy="23">and Terraform to the agents that ship them.</tspan></text>\n')
+          f'<tspan x="48">I build small, useful things on the side:</tspan>'
+          f'<tspan x="48" dy="23">sites, a blog, tools and a bit of automation.</tspan></text>\n')
 
     s += f'  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" fill="{t["panel"]}" stroke="{t["rule"]}"/>\n'
     for i in range(3):
@@ -208,7 +234,7 @@ def hexagon(cx, cy, r):
 
 def player(t, ctx):
     W, H = 960, 220
-    y, m, d = ctx["xp"]
+    y, m, d = ctx["github_age"]
     level = y
     frac = min(1.0, (m * 30 + d) / 365)
     pct = round(frac * 100)
@@ -217,78 +243,49 @@ def player(t, ctx):
     css = f"""{FONTS}
       .grow {{ transform-box: fill-box; transform-origin: left center; animation: grow 1.4s ease-out .4s both; }}
       @keyframes grow {{ from {{ transform: scaleX(0); }} }}
-      .fade {{ animation: fade .8s ease-out both; }}
-      @keyframes fade {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
       {off}
 """
-    s = svg_open(W, H, "Player card", f"Level {level}: {y} years {m} months of experience, {pct}% of the way to level {level + 1}.")
+    s = svg_open(W, H, "Player card", f"Level {level}: on GitHub for {y} years {m} months, {pct}% of the way to level {level + 1}.")
     s += f'  <defs>\n{dots_def(t)}    <style>{css}    </style>\n  </defs>\n'
     s += frame(W, H, t)
 
     s += f'  <polygon points="{hexagon(104, 110, 66)}" fill="{t["panel"]}" stroke="{t["accent"]}" stroke-width="3" stroke-linejoin="round"/>\n'
     s += f'  <polygon points="{hexagon(104, 110, 56)}" fill="none" stroke="{t["rule"]}" stroke-linejoin="round"/>\n'
     s += f'  <text class="mono" x="104" y="88" text-anchor="middle" font-size="12" letter-spacing="3" fill="{t["muted"]}">LVL</text>\n'
-    s += f'  <text class="serif" x="104" y="140" text-anchor="middle" font-size="58" fill="{t["accent"]}">{level}</text>\n'
+    s += f'  <text class="serif" x="104" y="140" text-anchor="middle" font-size="{58 if level < 10 else 48}" fill="{t["accent"]}">{level}</text>\n'
 
     s += f'  <text class="mono" x="200" y="62" font-size="12" letter-spacing="2" fill="{t["accent"]}">PLAYER 1 · CHARACTER SHEET</text>\n'
     s += f'  <text class="serif" x="200" y="104" font-size="34" fill="{t["ink"]}">Shrikrishnan Balakrishnan</text>\n'
-    s += f'  <text class="sans" x="200" y="130" font-size="15" fill="{t["muted"]}">Senior Software Development Engineer</text>\n'
+    s += f'  <text class="sans" x="200" y="130" font-size="15" fill="{t["muted"]}">Java developer. Builds things on the side.</text>\n'
     s += f'  <text class="mono" x="200" y="164" font-size="12" fill="{t["accent"]}">XP</text>\n'
     s += f'  <rect x="{bar_x}" y="153" width="{bar_w}" height="14" rx="7" fill="{t["panel"]}" stroke="{t["rule"]}"/>\n'
     if frac > 0:
         s += f'  <rect class="grow" x="{bar_x}" y="153" width="{max(14, bar_w * frac):.0f}" height="14" rx="7" fill="{t["accent"]}"/>\n'
-    s += (f'  <text class="mono" x="200" y="192" font-size="12" fill="{t["muted"]}">{y}y {m}m of experience · '
-          f'{pct}% to LVL {level + 1}</text>\n')
+    s += (f'  <text class="mono" x="200" y="192" font-size="12" fill="{t["muted"]}">GitHub since '
+          f'{JOINED_GITHUB.strftime("%b %Y")} · {y}y {m}m · {pct}% to LVL {level + 1}</text>\n')
 
-    px, py, pw, ph = 664, 24, 248, 172
+    px, py, pw, ph = 664, 16, 248, 188
     s += f'  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" fill="{t["panel"]}" stroke="{t["rule"]}"/>\n'
-    rows = [("CLASS", "Java Backend Engineer"), ("GUILD", "BMW TechWorks India"),
-            ("MAIN WEAPON", "Java 21 + Quarkus"), ("COMPANION", "GitHub Copilot agents")]
+    rows = [("CLASS", "Java Developer"), ("ZONE", "Chennai, India"), ("MAIN WEAPON", "Java"),
+            ("SIDE WEAPON", "JavaScript + Astro"), ("COMPANION", "GitHub Copilot")]
     for i, (label, value) in enumerate(rows):
-        ry = py + 30 + i * 38
-        s += f'  <text class="mono" x="{px + 20}" y="{ry}" font-size="10.5" letter-spacing="1.5" fill="{t["muted"]}">{label}</text>\n'
-        s += f'  <text class="sans" x="{px + 20}" y="{ry + 17}" font-size="14.5" fill="{t["ink"]}">{escape(value)}</text>\n'
-    return s + '</svg>\n'
-
-
-# ---------------------------------------------------------------- skills
-def skills(t, ctx):
-    W, rowh, top = 960, 44, 22
-    rows = (len(SKILLS) + 1) // 2
-    H = top + rows * rowh + 40
-    off = motion_off(".slot { animation: none; }")
-    css = f"""{FONTS}
-      .slot {{ animation: pop .45s ease-out both; }}
-      @keyframes pop {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
-      {off}
-"""
-    s = svg_open(W, H, "Skill tree", "Years of hands-on use: " + ", ".join(
-        f"{n} {ctx['skill_years'][n]:.1f}" for n, _ in SKILLS) + ".")
-    s += f'  <defs>\n{dots_def(t)}    <style>{css}    </style>\n  </defs>\n'
-    s += frame(W, H, t)
-    slot_w, gap = 24, 4
-    for i, (name, _) in enumerate(SKILLS):
-        col, row = i // rows, i % rows
-        x0, y0 = 32 + col * 452, top + row * rowh
-        years = ctx["skill_years"][name]
-        s += f'  <text class="sans" x="{x0}" y="{y0 + 24}" font-size="15" fill="{t["ink"]}">{escape(name)}</text>\n'
-        for k in range(SKILL_SLOTS):
-            sx = x0 + 132 + k * (slot_w + gap)
-            amount = max(0.0, min(1.0, years - k))
-            s += f'  <g class="slot" style="animation-delay:{(row + k) * 0.06:.2f}s">'
-            s += f'<rect x="{sx}" y="{y0 + 11}" width="{slot_w}" height="14" rx="3" fill="{t["panel"]}" stroke="{t["rule"]}"/>'
-            if amount > 0:
-                s += f'<rect x="{sx}" y="{y0 + 11}" width="{max(3, slot_w * amount):.1f}" height="14" rx="3" fill="{t["accent"]}"/>'
-            s += '</g>\n'
-        s += (f'  <text class="mono" x="{x0 + 132 + SKILL_SLOTS * (slot_w + gap) + 8}" y="{y0 + 23}" font-size="12.5" '
-              f'fill="{t["muted"]}">{years:.1f} yrs</text>\n')
-    s += (f'  <text class="mono" x="32" y="{H - 16}" font-size="11" fill="{t["muted"]}">'
-          f'1 slot = 1 year of hands-on use, counted from the jobs in my résumé</text>\n')
+        ry = py + 26 + i * 34
+        s += f'  <text class="mono" x="{px + 20}" y="{ry}" font-size="10" letter-spacing="1.5" fill="{t["muted"]}">{label}</text>\n'
+        s += f'  <text class="sans" x="{px + 20}" y="{ry + 15}" font-size="14" fill="{t["ink"]}">{escape(value)}</text>\n'
     return s + '</svg>\n'
 
 
 # ---------------------------------------------------------- achievements
 def achievements(t, ctx):
+    lc = ctx["stats"]["leetcode"]
+    items = [
+        ("Site Shipper", "Built and launched my own portfolio, shrikrishnan.me", "globe"),
+        ("Blogger", "Started an engineering blog with Astro", "book"),
+        ("Problem Solver", f"{lc['total']} LeetCode problems solved, {lc['hard']} of them Hard", "target"),
+        ("Automator", "This profile updates itself with GitHub Actions", "robot"),
+        ("Vanilla Builder", "Built a wedding countdown timer in plain JavaScript", "bolt"),
+        ("Game Maker", "Turned my resume into a playable page", "gamepad"),
+    ]
     W, gap, ch = 960, 20, 112
     cw = (W - gap * 2) / 3
     posts = ctx["posts"]
@@ -303,10 +300,10 @@ def achievements(t, ctx):
       @keyframes grow {{ from {{ transform: scaleX(0); }} }}
       {off}
 """
-    s = svg_open(W, H, "Achievements", "Unlocked: " + "; ".join(f"{a} ({d})" for a, d, _ in ACHIEVEMENTS)
+    s = svg_open(W, H, "Achievements", "Unlocked: " + "; ".join(f"{a} ({d})" for a, d, _ in items)
                  + f". Next: Wordsmith, {shown} of {WORDSMITH_GOAL} blog posts published.")
     s += f'  <defs><style>{css}  </style></defs>\n'
-    for i, (title, desc, ic) in enumerate(ACHIEVEMENTS):
+    for i, (title, desc, ic) in enumerate(items):
         col, row = i % 3, i // 3
         x, y = col * (cw + gap), row * (ch + gap)
         cx, cy = 52, ch / 2
@@ -337,26 +334,59 @@ def achievements(t, ctx):
     return s + '</svg>\n'
 
 
+# ----------------------------------------------------------------- stats
+def stats_card(t, ctx):
+    lc, langs = ctx["stats"]["leetcode"], ctx["stats"]["languages"]
+    W, H, pw, gap = 960, 262, 468, 24
+    off = motion_off(".grow { animation: none; }")
+    css = f"""{FONTS}
+      .grow {{ transform-box: fill-box; transform-origin: left center; animation: grow 1.2s ease-out .3s both; }}
+      @keyframes grow {{ from {{ transform: scaleX(0); }} }}
+      {off}
+"""
+    s = svg_open(W, H, "Stats", f"LeetCode: {lc['total']} solved ({lc['easy']} easy, {lc['medium']} medium, {lc['hard']} hard). "
+                 "Languages across my public repositories: " + ", ".join(f"{n} {p}%" for n, p, _ in ctx["language_mix"]) + ".")
+    s += f'  <defs><style>{css}  </style><clipPath id="langbar"><rect x="24" y="58" width="420" height="14" rx="7"/></clipPath></defs>\n'
+
+    # LeetCode
+    s += f'  <rect x="0.5" y="0.5" width="{pw - 1}" height="{H - 1}" rx="12" fill="{t["panel"]}" stroke="{t["rule"]}"/>\n'
+    s += f'  <text class="mono" x="24" y="34" font-size="11.5" letter-spacing="1.5" fill="{t["accent"]}">LEETCODE</text>\n'
+    s += f'  <text class="serif" x="24" y="98" font-size="46" fill="{t["ink"]}">{lc["total"]}</text>\n'
+    s += f'  <text class="sans" x="{24 + 23 * len(str(lc["total"])) + 12}" y="96" font-size="14" fill="{t["muted"]}">problems solved</text>\n'
+    top = max(lc["easy"], lc["medium"], lc["hard"], 1)
+    for i, (label, key, color) in enumerate((("Easy", "easy", "#2cbb5d"), ("Medium", "medium", "#ffa116"), ("Hard", "hard", "#ef4743"))):
+        ry = 128 + i * 34
+        s += f'  <text class="sans" x="24" y="{ry + 12}" font-size="13" fill="{t["ink"]}">{label}</text>\n'
+        s += f'  <rect x="96" y="{ry}" width="300" height="14" rx="7" fill="{t["paper"]}" stroke="{t["rule"]}"/>\n'
+        s += f'  <rect class="grow" x="96" y="{ry}" width="{max(14, 300 * lc[key] / top):.0f}" height="14" rx="7" fill="{color}"/>\n'
+        s += f'  <text class="mono" x="{pw - 24}" y="{ry + 12}" text-anchor="end" font-size="13" fill="{t["ink"]}">{lc[key]}</text>\n'
+
+    # Languages
+    ox = pw + gap
+    s += f'  <g transform="translate({ox} 0)">\n'
+    s += f'    <rect x="0.5" y="0.5" width="{pw - 1}" height="{H - 1}" rx="12" fill="{t["panel"]}" stroke="{t["rule"]}"/>\n'
+    s += f'    <text class="mono" x="24" y="34" font-size="11.5" letter-spacing="1.5" fill="{t["accent"]}">LANGUAGES · MY PUBLIC REPOS</text>\n'
+    s += f'    <rect x="24" y="58" width="420" height="14" rx="7" fill="{t["paper"]}" stroke="{t["rule"]}"/>\n'
+    s += '    <g clip-path="url(#langbar)">\n'
+    x = 24.0
+    for name, pct, color in ctx["language_mix"]:
+        width = 420 * pct / 100
+        s += f'      <rect class="grow" x="{x:.1f}" y="58" width="{width:.1f}" height="14" fill="{brand(color, t)}"/>\n'
+        x += width
+    s += '    </g>\n'
+    for i, (name, pct, color) in enumerate(ctx["language_mix"]):
+        col, row = i // 4, i % 4
+        lx, ly = 24 + col * 214, 112 + row * 34
+        s += f'    <circle cx="{lx + 6}" cy="{ly - 4}" r="5.5" fill="{brand(color, t)}"/>\n'
+        s += f'    <text class="sans" x="{lx + 20}" y="{ly}" font-size="14" fill="{t["ink"]}">{escape(name)}</text>\n'
+        s += f'    <text class="mono" x="{lx + 190}" y="{ly}" text-anchor="end" font-size="13" fill="{t["muted"]}">{pct}%</text>\n'
+    s += '  </g>\n'
+    return s + '</svg>\n'
+
+
 # ----------------------------------------------------------------- stack
-STACK = [
-    ("Backend", [("Java", "#ED8B00"), ("Quarkus", "#4695EB"), ("Spring Boot", "#6DB33F"), ("Hibernate", "#59666C"),
-                 ("Kafka", "#231F20"), ("Python", "#3776AB"), ("Bash", "#4EAA25")]),
-    ("Data", [("PostgreSQL", "#336791"), ("Flyway", "#CC0200"), ("Redis", "#DC382D"), ("MySQL", "#00758F"),
-              ("IBM DB2", "#054ADA")]),
-    ("Cloud & delivery", [("AWS", "#FF9900"), ("Terraform", "#7B42BC"), ("Docker", "#2496ED"), ("Kubernetes", "#326CE5"),
-                          ("GitHub Actions", "#2088FF"), ("Argo CD", "#EF7B4D")]),
-    ("Quality & observability", [("SonarQube", "#4E9BCD"), ("Grafana", "#F46800"), ("Prometheus", "#E6522C"),
-                                 ("Trivy", "#1904DA")]),
-    ("Front end", [("TypeScript", "#3178C6"), ("Angular", "#DD0031")]),
-    ("AI-assisted engineering", [("GitHub Copilot", "#8957E5"), ("Custom agents", "#B4431C"), ("Skills", "#B4431C"),
-                                 ("MCP servers", "#5B5B5B")]),
-    ("Tools", [("Git", "#F05032"), ("GitHub", "#181717"), ("Maven", "#C71A36"), ("Jira", "#0052CC"),
-               ("Bitbucket", "#0052CC")]),
-]
-
-
 def stack(t, ctx):
-    W, rowh, x0, xmax = 960, 50, 232, 932
+    W, rowh, x0, xmax = 960, 50, 200, 932
     layout, y = [], 14
     for label, items in STACK:
         x, line, rows = x0, 0, []
@@ -377,7 +407,7 @@ def stack(t, ctx):
       {off}
 """
     names = ", ".join(i for _, items in STACK for i, _ in items)
-    s = svg_open(W, H, "Inventory", "Tools and technologies: " + names + ".")
+    s = svg_open(W, H, "Inventory", "Tools and technologies I use: " + names + ".")
     s += f'  <defs>\n{dots_def(t)}    <style>{css}    </style>\n  </defs>\n'
     s += frame(W, H, t)
     k = 0
@@ -396,26 +426,36 @@ def stack(t, ctx):
     return s + '</svg>\n'
 
 
-BUILDERS = (("banner", banner), ("player", player), ("achievements", achievements), ("skills", skills),
+BUILDERS = (("banner", banner), ("player", player), ("achievements", achievements), ("stats", stats_card),
             ("stack", stack))
+
+
+def language_mix(languages, limit=8):
+    total = sum(languages.values()) or 1
+    ranked = sorted(languages.items(), key=lambda item: -item[1])
+    mix = [(name, round(size * 100 / total), LANGUAGE_COLORS.get(name, "#8a8578")) for name, size in ranked[:limit - 1]]
+    rest = sum(size for _, size in ranked[limit - 1:])
+    if rest:
+        mix.append(("Other", round(rest * 100 / total), "#8a8578"))
+    return [(name, max(pct, 1), color) for name, pct, color in mix]
 
 
 def main():
     today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date()
     snapshot = today.replace(day=1)
+    stats = load_stats()
     ctx = {
-        "xp": experience(list(JOBS), snapshot),
-        "skill_years": {},
+        "github_age": diff_ymd(JOINED_GITHUB, snapshot),
+        "stats": stats,
+        "language_mix": language_mix(stats["languages"]),
         "posts": len(fetch_all()),
     }
-    for name, jobs in SKILLS:
-        y, m, d = experience(jobs, snapshot)
-        ctx["skill_years"][name] = round(y + m / 12 + d / 365, 1)
     OUT.mkdir(parents=True, exist_ok=True)
     for theme, t in THEMES.items():
         for label, fn in BUILDERS:
             (OUT / f"{label}-{theme}.svg").write_text(fn(t, ctx), encoding="utf-8", newline="\n")
-    print("snapshot", snapshot, "xp", ctx["xp"], "posts", ctx["posts"], "skills", ctx["skill_years"])
+    print("snapshot", snapshot, "github", ctx["github_age"], "leetcode", stats["leetcode"], "posts", ctx["posts"])
+    print("languages", ctx["language_mix"])
 
 
 if __name__ == "__main__":
