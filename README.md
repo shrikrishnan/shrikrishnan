@@ -5,7 +5,11 @@
   <img src="assets/banner-light.svg" alt="Shrikrishnan Balakrishnan, senior Java backend developer in Chennai" width="100%">
 </picture>
 
-[**Portfolio**](https://shrikrishnan.me/) · [**Blog**](https://blogs.shrikrishnan.me/) · [**LinkedIn**](https://www.linkedin.com/in/shrikrishnanbalakrishnan/) · [**Résumé**](https://shrikrishnan.me/resource/shrikrishnan_7y_2m_backend_developer.pdf) · [**Email**](mailto:b.shrikrishnan@gmail.com)
+<a href="https://shrikrishnan.me/"><img src="https://img.shields.io/badge/Portfolio-B4431C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
+<a href="https://blogs.shrikrishnan.me/"><img src="https://img.shields.io/badge/Blog-3B3833?style=for-the-badge&logo=rss&logoColor=white" alt="Blog"></a>
+<a href="https://www.linkedin.com/in/shrikrishnanbalakrishnan/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="https://shrikrishnan.me/resource/shrikrishnan_7y_2m_backend_developer.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-6B655C?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Résumé"></a>
+<a href="mailto:b.shrikrishnan@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 
 </div>
 
@@ -21,36 +25,35 @@ I build and run backend services end to end: Java on **Quarkus** and **Spring Bo
 
 ## Results
 
-<table>
-  <tr>
-    <td align="center" width="25%"><h3>80%+</h3>shorter startup after moving a Spring Jersey platform to Quarkus</td>
-    <td align="center" width="25%"><h3>90%</h3>less release effort with reusable GitHub Actions workflows</td>
-    <td align="center" width="25%"><h3>578M</h3>records moved from DB2 to PostgreSQL with zero downtime</td>
-    <td align="center" width="25%"><h3>8+</h3>AI developer agents built on GitHub Copilot</td>
-  </tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="80%+ shorter startup after moving a Spring Jersey platform to Quarkus. 90% less release effort with reusable GitHub Actions workflows. 578M records moved from DB2 to PostgreSQL with zero downtime. 8+ AI developer agents built on GitHub Copilot." width="100%">
+</picture>
 
 ## Stack
 
-| Area | Tools |
-|---|---|
-| **Backend** | ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![Quarkus](https://img.shields.io/badge/Quarkus-4695EB?style=flat-square&logo=quarkus&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white) ![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apache-kafka&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) |
-| **Data** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white) ![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-005C87?style=flat-square&logo=mysql&logoColor=white) ![IBM DB2](https://img.shields.io/badge/IBM%20DB2-054ADA?style=flat-square&logo=ibm&logoColor=white) |
-| **Cloud and delivery** | ![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazon-aws&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white) ![Argo CD](https://img.shields.io/badge/Argo%20CD-EF7B4D?style=flat-square&logo=argo&logoColor=white) |
-| **Quality and observability** | ![SonarQube](https://img.shields.io/badge/SonarQube-4E9BCD?style=flat-square&logo=sonarqubeserver&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=flat-square&logo=aqua&logoColor=white) |
-| **Front end** | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white) |
-| **AI-assisted engineering** | ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-000000?style=flat-square&logo=githubcopilot&logoColor=white) ![MCP](https://img.shields.io/badge/MCP%20servers-5B5B5B?style=flat-square&logo=modelcontextprotocol&logoColor=white) Custom agents, skills and instructions |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" alt="Stack. Backend: Java, Quarkus, Spring Boot, Hibernate, Kafka, Python, Bash. Data: PostgreSQL, Flyway, Redis, MySQL, IBM DB2. Cloud and delivery: AWS, Terraform, Docker, Kubernetes, GitHub Actions, Argo CD. Quality and observability: SonarQube, Grafana, Prometheus, Trivy. Front end: TypeScript, Angular. AI-assisted engineering: GitHub Copilot, custom agents, skills, MCP servers. Tools: Git, GitHub, Maven, Jira, Bitbucket." width="100%">
+</picture>
+
+## Latest writing
+
+<!-- POSTS:START -->
+- [Welcome: what I will write about here](https://blogs.shrikrishnan.me/posts/welcome/) · 14 Dec 2026
+<!-- POSTS:END -->
 
 ## Projects
 
-| Project | What it is |
-|---|---|
-| [**shrikrishnan.me**](https://github.com/shrikrishnan/shrikrishnan.me) | My portfolio. Plain HTML, CSS and JS generated from one JSON file by a small Node script, hosted on GitHub Pages. |
-| [**blogs.shrikrishnan.me**](https://github.com/shrikrishnan/blogs.shrikrishnan.me) | My engineering blog, built with Astro and published on GitHub Pages. |
+- [**shrikrishnan.me**](https://github.com/shrikrishnan/shrikrishnan.me): my portfolio. Plain HTML, CSS and JS generated from one JSON file by a small Node script, hosted on GitHub Pages.
+- [**blogs.shrikrishnan.me**](https://github.com/shrikrishnan/blogs.shrikrishnan.me): my engineering blog, built with Astro and published on GitHub Pages.
 
-## Elsewhere
+<div align="center">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shrikrishnanbalakrishnan/)
-[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=black)](https://leetcode.com/u/shrikrishnan_balakrishnan/)
-[![HackerRank](https://img.shields.io/badge/HackerRank-2EC866?style=flat-square&logo=hackerrank&logoColor=white)](https://www.hackerrank.com/shrikrishnan)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:b.shrikrishnan@gmail.com)
+<br>
+
+[LeetCode](https://leetcode.com/u/shrikrishnan_balakrishnan/) · [HackerRank](https://www.hackerrank.com/shrikrishnan) · [LinkedIn](https://www.linkedin.com/in/shrikrishnanbalakrishnan/) · [Email](mailto:b.shrikrishnan@gmail.com)
+
+<sub>Chennai, India · IST (UTC+5:30)</sub>
+
+</div>
