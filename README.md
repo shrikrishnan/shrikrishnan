@@ -5,7 +5,8 @@
   <img src="assets/banner-light.svg" alt="Shrikrishnan Balakrishnan, senior Java backend developer in Chennai" width="100%">
 </picture>
 
-<a href="https://shrikrishnan.me/"><img src="https://img.shields.io/badge/Portfolio-B4431C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
+<a href="https://shrikrishnan.me/play/"><img src="https://img.shields.io/badge/%E2%96%B6%20Play%20the%20resume-B4431C?style=for-the-badge" alt="Play the resume"></a>
+<a href="https://shrikrishnan.me/"><img src="https://img.shields.io/badge/Portfolio-3B3833?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
 <a href="https://blogs.shrikrishnan.me/"><img src="https://img.shields.io/badge/Blog-3B3833?style=for-the-badge&logo=rss&logoColor=white" alt="Blog"></a>
 <a href="https://www.linkedin.com/in/shrikrishnanbalakrishnan/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 <a href="https://shrikrishnan.me/resource/shrikrishnan_7y_2m_backend_developer.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-6B655C?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Résumé"></a>
@@ -23,6 +24,8 @@ I build and run backend services end to end: Java on **Quarkus** and **Spring Bo
   <source media="(prefers-color-scheme: dark)" srcset="assets/player-dark.svg">
   <img src="assets/player-light.svg" alt="Player card. Level 7 Java backend engineer at BMW TechWorks India, main weapon Java 21 and Quarkus, companion GitHub Copilot agents." width="100%">
 </picture>
+
+The full version is playable: [shrikrishnan.me/play](https://shrikrishnan.me/play/). Open the achievements, inspect the skills, collect the score.
 
 ## Active quests
 
