@@ -1,0 +1,18 @@
+{
+  "languages": {
+    "Astro": 10872,
+    "C++": 903,
+    "CSS": 25012,
+    "HTML": 71503,
+    "Java": 153477,
+    "JavaScript": 35025,
+    "Python": 402,
+    "TypeScript": 2989
+  },
+  "leetcode": {
+    "easy": 62,
+    "hard": 33,
+    "medium": 105,
+    "total": 200
+  }
+}
