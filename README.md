@@ -32,7 +32,7 @@ I build and run backend services end to end: Java on **Quarkus** and **Spring Bo
 
 ## Stack
 
-| | |
+| Area | Tools |
 |---|---|
 | **Backend** | ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![Quarkus](https://img.shields.io/badge/Quarkus-4695EB?style=flat-square&logo=quarkus&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white) ![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apache-kafka&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) |
 | **Data** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white) ![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-005C87?style=flat-square&logo=mysql&logoColor=white) ![IBM DB2](https://img.shields.io/badge/IBM%20DB2-054ADA?style=flat-square&logo=ibm&logoColor=white) |
@@ -43,7 +43,7 @@ I build and run backend services end to end: Java on **Quarkus** and **Spring Bo
 
 ## Projects
 
-| | |
+| Project | What it is |
 |---|---|
 | [**shrikrishnan.me**](https://github.com/shrikrishnan/shrikrishnan.me) | My portfolio. Plain HTML, CSS and JS generated from one JSON file by a small Node script, hosted on GitHub Pages. |
 | [**blogs.shrikrishnan.me**](https://github.com/shrikrishnan/blogs.shrikrishnan.me) | My engineering blog, built with Astro and published on GitHub Pages. |
