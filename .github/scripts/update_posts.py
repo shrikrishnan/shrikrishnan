@@ -11,7 +11,7 @@ LIMIT = 5
 START, END = "<!-- POSTS:START -->", "<!-- POSTS:END -->"
 
 
-def fetch_posts():
+def fetch_all():
     req = urllib.request.Request(FEED, headers={"User-Agent": "profile-readme-updater"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         root = ET.fromstring(resp.read())
@@ -25,7 +25,11 @@ def fetch_posts():
         when = parsedate_to_datetime(pub) if pub else None
         posts.append((when, title, link))
     posts.sort(key=lambda p: p[0].timestamp() if p[0] else 0, reverse=True)
-    return posts[:LIMIT]
+    return posts
+
+
+def fetch_posts():
+    return fetch_all()[:LIMIT]
 
 
 def md_escape(text):

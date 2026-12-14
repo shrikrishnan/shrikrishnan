@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-labelledby="t d">
+  <title id="t">Player card</title>
+  <desc id="d">Level 7: 7 years 0 months of experience, 5% of the way to level 8.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#e8e3da" fill-opacity="0.07"/>
+    </pattern>
+    <style>
+      .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+      .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace; }
+
+      .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s ease-out .4s both; }
+      @keyframes grow { from { transform: scaleX(0); } }
+      .fade { animation: fade .8s ease-out both; }
+      @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .grow, .fade { animation: none; } }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="219" rx="14" fill="#151412" stroke="#34312c"/>
+  <rect x="0.5" y="0.5" width="959" height="219" rx="14" fill="url(#dots)"/>
+  <polygon points="104.0,44.0 161.2,77.0 161.2,143.0 104.0,176.0 46.8,143.0 46.8,77.0" fill="#1c1a17" stroke="#e9a07a" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="104.0,54.0 152.5,82.0 152.5,138.0 104.0,166.0 55.5,138.0 55.5,82.0" fill="none" stroke="#34312c" stroke-linejoin="round"/>
+  <text class="mono" x="104" y="88" text-anchor="middle" font-size="12" letter-spacing="3" fill="#a39d92">LVL</text>
+  <text class="serif" x="104" y="140" text-anchor="middle" font-size="58" fill="#e9a07a">7</text>
+  <text class="mono" x="200" y="62" font-size="12" letter-spacing="2" fill="#e9a07a">PLAYER 1 · CHARACTER SHEET</text>
+  <text class="serif" x="200" y="104" font-size="34" fill="#e8e3da">Shrikrishnan Balakrishnan</text>
+  <text class="sans" x="200" y="130" font-size="15" fill="#a39d92">Senior Software Development Engineer</text>
+  <text class="mono" x="200" y="164" font-size="12" fill="#e9a07a">XP</text>
+  <rect x="232" y="153" width="340" height="14" rx="7" fill="#1c1a17" stroke="#34312c"/>
+  <rect class="grow" x="232" y="153" width="17" height="14" rx="7" fill="#e9a07a"/>
+  <text class="mono" x="200" y="192" font-size="12" fill="#a39d92">7y 0m of experience · 5% to LVL 8</text>
+  <rect x="664" y="24" width="248" height="172" rx="12" fill="#1c1a17" stroke="#34312c"/>
+  <text class="mono" x="684" y="54" font-size="10.5" letter-spacing="1.5" fill="#a39d92">CLASS</text>
+  <text class="sans" x="684" y="71" font-size="14.5" fill="#e8e3da">Java Backend Engineer</text>
+  <text class="mono" x="684" y="92" font-size="10.5" letter-spacing="1.5" fill="#a39d92">GUILD</text>
+  <text class="sans" x="684" y="109" font-size="14.5" fill="#e8e3da">BMW TechWorks India</text>
+  <text class="mono" x="684" y="130" font-size="10.5" letter-spacing="1.5" fill="#a39d92">MAIN WEAPON</text>
+  <text class="sans" x="684" y="147" font-size="14.5" fill="#e8e3da">Java 21 + Quarkus</text>
+  <text class="mono" x="684" y="168" font-size="10.5" letter-spacing="1.5" fill="#a39d92">COMPANION</text>
+  <text class="sans" x="684" y="185" font-size="14.5" fill="#e8e3da">GitHub Copilot agents</text>
+</svg>

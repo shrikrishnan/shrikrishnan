@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="378" viewBox="0 0 960 378" role="img" aria-labelledby="t d">
-  <title id="t">Stack</title>
+  <title id="t">Inventory</title>
   <desc id="d">Tools and technologies: Java, Quarkus, Spring Boot, Hibernate, Kafka, Python, Bash, PostgreSQL, Flyway, Redis, MySQL, IBM DB2, AWS, Terraform, Docker, Kubernetes, GitHub Actions, Argo CD, SonarQube, Grafana, Prometheus, Trivy, TypeScript, Angular, GitHub Copilot, Custom agents, Skills, MCP servers, Git, GitHub, Maven, Jira, Bitbucket.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
