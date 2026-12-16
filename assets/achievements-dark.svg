@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="336" viewBox="0 0 960 336" role="img" aria-labelledby="t d">
   <title id="t">Achievements</title>
-  <desc id="d">Unlocked: Site Shipper (Built and launched my own portfolio, shrikrishnan.me); Blogger (Started an engineering blog with Astro); Problem Solver (200 LeetCode problems solved, 33 of them Hard); Automator (This profile updates itself with GitHub Actions); Vanilla Builder (Built a wedding countdown timer in plain JavaScript); Game Maker (Turned my resume into a playable page). Next: Wordsmith, 1 of 10 blog posts published.</desc>
+  <desc id="d">Unlocked: Site Shipper (Built and launched my own portfolio, shrikrishnan.me); Blogger (Started an engineering blog with Astro); Problem Solver (200 LeetCode problems solved, 33 of them Hard); Automator (This profile updates itself with GitHub Actions); Vanilla Builder (Built a wedding countdown timer in plain JavaScript); Game Maker (Turned my resume into a playable page). Next: Wordsmith, 3 of 10 blog posts published.</desc>
   <defs><style>
       .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
       .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -81,7 +81,7 @@
     <text class="serif" x="98" y="52" font-size="19" fill="#e8e3da">Wordsmith</text>
     <text class="sans" x="200" y="52" font-size="13" fill="#a39d92">Publish 10 posts on the blog</text>
     <rect x="560" y="30" width="300" height="12" rx="6" fill="#1c1a17" stroke="#34312c"/>
-    <rect class="fill" x="560" y="30" width="30" height="12" rx="6" fill="#e9a07a"/>
-    <text class="mono" x="876" y="41" font-size="13" fill="#e8e3da">1/10</text>
+    <rect class="fill" x="560" y="30" width="90" height="12" rx="6" fill="#e9a07a"/>
+    <text class="mono" x="876" y="41" font-size="13" fill="#e8e3da">3/10</text>
   </g></g>
 </svg>
