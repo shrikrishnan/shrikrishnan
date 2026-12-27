@@ -2,12 +2,12 @@
   "languages": {
     "Astro": 10872,
     "C++": 903,
-    "CSS": 25012,
-    "HTML": 71503,
+    "CSS": 25146,
+    "HTML": 73035,
     "Java": 153477,
-    "JavaScript": 36865,
+    "JavaScript": 43753,
     "Python": 402,
-    "TypeScript": 3186
+    "TypeScript": 3824
   },
   "leetcode": {
     "easy": 62,
