@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="262" viewBox="0 0 960 262" role="img" aria-labelledby="t d">
   <title id="t">Stats</title>
-  <desc id="d">LeetCode: 200 solved (62 easy, 105 medium, 33 hard). Languages across my public repositories: Java 49%, HTML 23%, JavaScript 14%, CSS 8%, Astro 3%, TypeScript 1%, C++ 1%, Other 1%.</desc>
+  <desc id="d">LeetCode: 200 solved (62 easy, 105 medium, 33 hard). Languages across my public repositories: Java 49%, HTML 24%, JavaScript 14%, CSS 8%, Astro 3%, TypeScript 1%, C++ 1%, Other 1%.</desc>
   <defs><style>
       .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
       .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -33,20 +33,20 @@
     <rect x="24" y="58" width="420" height="14" rx="7" fill="#f6f3ee" stroke="#d9d3c8"/>
     <g clip-path="url(#langbar)">
       <rect class="grow" x="24.0" y="58" width="205.8" height="14" fill="#b07219"/>
-      <rect class="grow" x="229.8" y="58" width="96.6" height="14" fill="#e34c26"/>
-      <rect class="grow" x="326.4" y="58" width="58.8" height="14" fill="#c0b348"/>
-      <rect class="grow" x="385.2" y="58" width="33.6" height="14" fill="#563d7c"/>
-      <rect class="grow" x="418.8" y="58" width="12.6" height="14" fill="#ff5a03"/>
-      <rect class="grow" x="431.4" y="58" width="4.2" height="14" fill="#3178c6"/>
-      <rect class="grow" x="435.6" y="58" width="4.2" height="14" fill="#f34b7d"/>
-      <rect class="grow" x="439.8" y="58" width="4.2" height="14" fill="#8a8578"/>
+      <rect class="grow" x="229.8" y="58" width="100.8" height="14" fill="#e34c26"/>
+      <rect class="grow" x="330.6" y="58" width="58.8" height="14" fill="#c0b348"/>
+      <rect class="grow" x="389.4" y="58" width="33.6" height="14" fill="#563d7c"/>
+      <rect class="grow" x="423.0" y="58" width="12.6" height="14" fill="#ff5a03"/>
+      <rect class="grow" x="435.6" y="58" width="4.2" height="14" fill="#3178c6"/>
+      <rect class="grow" x="439.8" y="58" width="4.2" height="14" fill="#f34b7d"/>
+      <rect class="grow" x="444.0" y="58" width="4.2" height="14" fill="#8a8578"/>
     </g>
     <circle cx="30" cy="108" r="5.5" fill="#b07219"/>
     <text class="sans" x="44" y="112" font-size="14" fill="#1d1b18">Java</text>
     <text class="mono" x="214" y="112" text-anchor="end" font-size="13" fill="#6b655c">49%</text>
     <circle cx="30" cy="142" r="5.5" fill="#e34c26"/>
     <text class="sans" x="44" y="146" font-size="14" fill="#1d1b18">HTML</text>
-    <text class="mono" x="214" y="146" text-anchor="end" font-size="13" fill="#6b655c">23%</text>
+    <text class="mono" x="214" y="146" text-anchor="end" font-size="13" fill="#6b655c">24%</text>
     <circle cx="30" cy="176" r="5.5" fill="#c0b348"/>
     <text class="sans" x="44" y="180" font-size="14" fill="#1d1b18">JavaScript</text>
     <text class="mono" x="214" y="180" text-anchor="end" font-size="13" fill="#6b655c">14%</text>
