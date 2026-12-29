@@ -53,11 +53,11 @@ Hi, I'm Shrikrishnan, a Java developer from Chennai. This is the side-project co
 ## Dev log
 
 <!-- POSTS:START -->
+- [Why my release workflow never ran: GITHUB\_TOKEN events](https://blogs.shrikrishnan.me/posts/github-token-events-do-not-trigger-workflows/) · 29 Dec 2026
 - [Flyway checksum mismatch: never edit an applied migration](https://blogs.shrikrishnan.me/posts/never-edit-an-applied-flyway-migration/) · 28 Dec 2026
 - [Two Python servers on one Windows port, and both start](https://blogs.shrikrishnan.me/posts/two-python-servers-one-windows-port/) · 27 Dec 2026
 - [Reusable GitHub Actions workflows for many services](https://blogs.shrikrishnan.me/posts/reusable-github-actions-workflows/) · 14 Dec 2026
 - [Why this blog runs on Astro, and where the posts live](https://blogs.shrikrishnan.me/posts/why-this-blog-runs-on-astro/) · 14 Dec 2026
-- [Welcome: what I will write about here](https://blogs.shrikrishnan.me/posts/welcome/) · 14 Dec 2026
 <!-- POSTS:END -->
 
 ## Side quests
