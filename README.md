@@ -53,11 +53,11 @@ Hi, I'm Shrikrishnan, a Java developer from Chennai. This is the side-project co
 ## Dev log
 
 <!-- POSTS:START -->
+- [Why my form POST arrived with Origin: null](https://blogs.shrikrishnan.me/posts/form-post-origin-null-referrer-policy/) · 01 Jan 2027
 - [Who is blocking my migration? pg\_blocking\_pids in practice](https://blogs.shrikrishnan.me/posts/postgres-pg-blocking-pids-migration-locks/) · 31 Dec 2026
 - [PowerShell 5.1 writes UTF-16 when you use \> \(I measured it\)](https://blogs.shrikrishnan.me/posts/powershell-redirect-writes-utf-16/) · 30 Dec 2026
 - [Why my release workflow never ran: GITHUB\_TOKEN events](https://blogs.shrikrishnan.me/posts/github-token-events-do-not-trigger-workflows/) · 29 Dec 2026
 - [Flyway checksum mismatch: never edit an applied migration](https://blogs.shrikrishnan.me/posts/never-edit-an-applied-flyway-migration/) · 28 Dec 2026
-- [Two Python servers on one Windows port, and both start](https://blogs.shrikrishnan.me/posts/two-python-servers-one-windows-port/) · 27 Dec 2026
 <!-- POSTS:END -->
 
 ## Side quests

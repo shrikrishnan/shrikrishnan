@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-labelledby="t d">
   <title id="t">Player card</title>
-  <desc id="d">Level 10: on GitHub for 10 years 8 months, 69% of the way to level 11.</desc>
+  <desc id="d">Level 10: on GitHub for 10 years 9 months, 78% of the way to level 11.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#e8e3da" fill-opacity="0.07"/>
@@ -27,8 +27,8 @@
   <text class="sans" x="200" y="130" font-size="15" fill="#a39d92">Java developer. Builds things on the side.</text>
   <text class="mono" x="200" y="164" font-size="12" fill="#e9a07a">XP</text>
   <rect x="232" y="153" width="340" height="14" rx="7" fill="#1c1a17" stroke="#34312c"/>
-  <rect class="grow" x="232" y="153" width="235" height="14" rx="7" fill="#e9a07a"/>
-  <text class="mono" x="200" y="192" font-size="12" fill="#a39d92">GitHub since Mar 2016 · 10y 8m · 69% to LVL 11</text>
+  <rect class="grow" x="232" y="153" width="264" height="14" rx="7" fill="#e9a07a"/>
+  <text class="mono" x="200" y="192" font-size="12" fill="#a39d92">GitHub since Mar 2016 · 10y 9m · 78% to LVL 11</text>
   <rect x="664" y="16" width="248" height="188" rx="12" fill="#1c1a17" stroke="#34312c"/>
   <text class="mono" x="684" y="42" font-size="10" letter-spacing="1.5" fill="#a39d92">CLASS</text>
   <text class="sans" x="684" y="57" font-size="14" fill="#e8e3da">Java Developer</text>
