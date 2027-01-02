@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="262" viewBox="0 0 960 262" role="img" aria-labelledby="t d">
   <title id="t">Stats</title>
-  <desc id="d">LeetCode: 200 solved (62 easy, 105 medium, 33 hard). Languages across my public repositories: JavaScript 35%, Java 31%, HTML 21%, CSS 9%, Astro 2%, Python 1%, TypeScript 1%, Other 1%.</desc>
+  <desc id="d">LeetCode: 201 solved (63 easy, 105 medium, 33 hard). Languages across my public repositories: JavaScript 35%, Java 31%, HTML 21%, CSS 9%, Astro 2%, Python 1%, TypeScript 1%, Other 1%.</desc>
   <defs><style>
       .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
       .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -13,12 +13,12 @@
   </style><clipPath id="langbar"><rect x="24" y="58" width="420" height="14" rx="7"/></clipPath></defs>
   <rect x="0.5" y="0.5" width="467" height="261" rx="12" fill="#efeae2" stroke="#d9d3c8"/>
   <text class="mono" x="24" y="34" font-size="11.5" letter-spacing="1.5" fill="#b4431c">LEETCODE</text>
-  <text class="serif" x="24" y="98" font-size="46" fill="#1d1b18">200</text>
+  <text class="serif" x="24" y="98" font-size="46" fill="#1d1b18">201</text>
   <text class="sans" x="105" y="96" font-size="14" fill="#6b655c">problems solved</text>
   <text class="sans" x="24" y="140" font-size="13" fill="#1d1b18">Easy</text>
   <rect x="96" y="128" width="300" height="14" rx="7" fill="#f6f3ee" stroke="#d9d3c8"/>
-  <rect class="grow" x="96" y="128" width="177" height="14" rx="7" fill="#2cbb5d"/>
-  <text class="mono" x="444" y="140" text-anchor="end" font-size="13" fill="#1d1b18">62</text>
+  <rect class="grow" x="96" y="128" width="180" height="14" rx="7" fill="#2cbb5d"/>
+  <text class="mono" x="444" y="140" text-anchor="end" font-size="13" fill="#1d1b18">63</text>
   <text class="sans" x="24" y="174" font-size="13" fill="#1d1b18">Medium</text>
   <rect x="96" y="162" width="300" height="14" rx="7" fill="#f6f3ee" stroke="#d9d3c8"/>
   <rect class="grow" x="96" y="162" width="300" height="14" rx="7" fill="#ffa116"/>

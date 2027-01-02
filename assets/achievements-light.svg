@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="336" viewBox="0 0 960 336" role="img" aria-labelledby="t d">
   <title id="t">Achievements</title>
-  <desc id="d">Unlocked: Site Shipper (Built and launched my own portfolio, shrikrishnan.me); Blogger (Started an engineering blog with Astro); Problem Solver (200 LeetCode problems solved, 33 of them Hard); Automator (This profile updates itself with GitHub Actions); Vanilla Builder (Built a wedding countdown timer in plain JavaScript); Game Maker (Turned my resume into a playable page). Next: Wordsmith, 9 of 10 blog posts published.</desc>
+  <desc id="d">Unlocked: Site Shipper (Built and launched my own portfolio, shrikrishnan.me); Blogger (Started an engineering blog with Astro); Problem Solver (201 LeetCode problems solved, 33 of them Hard); Automator (This profile updates itself with GitHub Actions); Vanilla Builder (Built a wedding countdown timer in plain JavaScript); Game Maker (Turned my resume into a playable page). Next: Wordsmith, 10 of 10 blog posts published.</desc>
   <defs><style>
       .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
       .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -40,7 +40,7 @@
     <g transform="translate(37.0 41.0) scale(1.250)" fill="none" stroke="#b4431c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.01"/></g>
     <text class="mono" x="289" y="24" text-anchor="end" font-size="10" letter-spacing="1.5" fill="#b4431c">UNLOCKED</text>
     <text class="serif" x="98" y="48" font-size="18" fill="#1d1b18">Problem Solver</text>
-    <text class="sans" x="98" y="70" font-size="12.5" fill="#6b655c">200 LeetCode problems solved,</text>
+    <text class="sans" x="98" y="70" font-size="12.5" fill="#6b655c">201 LeetCode problems solved,</text>
     <text class="sans" x="98" y="86" font-size="12.5" fill="#6b655c">33 of them Hard</text>
   </g></g>
   <g transform="translate(0 132)"><g class="card" style="animation-delay:0.3s">
@@ -81,7 +81,7 @@
     <text class="serif" x="98" y="52" font-size="19" fill="#1d1b18">Wordsmith</text>
     <text class="sans" x="200" y="52" font-size="13" fill="#6b655c">Publish 10 posts on the blog</text>
     <rect x="560" y="30" width="300" height="12" rx="6" fill="#efeae2" stroke="#d9d3c8"/>
-    <rect class="fill" x="560" y="30" width="270" height="12" rx="6" fill="#b4431c"/>
-    <text class="mono" x="876" y="41" font-size="13" fill="#1d1b18">9/10</text>
+    <rect class="fill" x="560" y="30" width="300" height="12" rx="6" fill="#b4431c"/>
+    <text class="mono" x="876" y="41" font-size="13" fill="#1d1b18">10/10</text>
   </g></g>
 </svg>
